@@ -1,35 +1,11 @@
 from fastapi import FastAPI, HTTPException
-from pydantic import BaseModel
+from modelos.clientes import Cliente
+from modelos.facturas import Factura
 
 app = FastAPI()
 
 lista_clientes = []
-
-
-# modelo de clientes
-class Cliente(BaseModel):
-    # validacion con pydantic
-    id: int
-    nombre: str
-    descripcion: str | None = None
-
-
-# Facturas (id, fecha, valor_total, cliente)
-# Transacciones(id, vr_unitario, cantidad, factura_id)
-
-
-class Facturas(BaseModel):
-    id: int
-    fecha: str
-    valor_total: float
-    cliente: Cliente
-
-
-class Transacciones(BaseModel):
-    id: int
-    cantidad: int
-    vr_unitario: float
-    factura_id: int
+lista_facturas = []
 
 
 @app.get("/clientes")
@@ -73,3 +49,16 @@ async def editar_cliente(id: int, datos_cliente: Cliente):
 def eliminar_clientes(cliente_id):
     lista_clientes.pop(cliente_id)
     return {"mensaje": "Cliente eliminado"}
+
+
+# endpoint de listar facturas
+@app.get("/facturas")
+def listar_facturas():
+    return lista_facturas
+
+
+# endopoint de crear facturas
+@app.post("/facturas")
+def crear_facturas(datos_factura: Factura):
+    lista_facturas.append(datos_factura)
+    return {"Factura": datos_factura}

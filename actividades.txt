@@ -3,3 +3,8 @@ Facturas (id, fecha, valor_total, cliente)
 Transacciones(id, vr_unitario, cantidad, factura_id)
 
 **instructor creo archivo . gitignore
+
+
+06 junio
+
+1. Organizar los modelos en una carpeta de modelos, copiar del archivo main.py, el codigo de los modelos, realizando las importaciones necesarias.
