@@ -2,8 +2,16 @@ from pydantic import BaseModel
 
 
 # modelo de clientes
-class Cliente(BaseModel):
+class ClienteBase(BaseModel):
     # validacion con pydantic
-    id: int
     nombre: str
+    email: str
     descripcion: str | None = None
+
+
+class ClienteCrear(ClienteBase):
+    pass
+
+
+class Cliente(ClienteBase):
+    id: int | None = None

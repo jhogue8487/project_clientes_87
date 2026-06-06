@@ -1,5 +1,5 @@
 from fastapi import FastAPI, HTTPException
-from modelos.clientes import Cliente
+from modelos.clientes import Cliente, ClienteCrear
 from modelos.facturas import Factura
 
 app = FastAPI()
@@ -23,11 +23,17 @@ async def listar_cliente(id: int):
     )
 
 
-@app.post("/clientes", response_model=Cliente)
-def crear_clientes(datos_cliente: Cliente):
-    lista_clientes.append(datos_cliente)
+@app.post("/clientes", response_model=Cliente)  # respuest todos los datos del cliente
+def crear_clientes(datos_cliente: ClienteCrear):  # creacion sin el id.
+    # validar datos_cliente, pasar json a dicccionario
+    cliente_dict = Cliente.model_validate(datos_cliente.model_dump())
+    # genere un id segun la lista_clientes
+    id_cliente = len(lista_clientes) + 1
+    cliente_dict.id = id_cliente
+    # agregar a la lista
+    lista_clientes.append(cliente_dict)
     # return {"Mensaj": "Cliente creado", "Cliente": datos_cliente}
-    return datos_cliente
+    return cliente_dict
 
 
 @app.patch("/clientes/{id}")

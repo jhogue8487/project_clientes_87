@@ -8,3 +8,12 @@ Transacciones(id, vr_unitario, cantidad, factura_id)
 06 junio
 
 1. Organizar los modelos en una carpeta de modelos, copiar del archivo main.py, el codigo de los modelos, realizando las importaciones necesarias.
+El CRUD, por el momento no necesita validacion.
+
+2. Editar los modelos(todos), ejmplo de clientes crear modelobase, modelocrear, y el modelo con id., al editar modelos se edita el archivo main.py.
+
+3. Generar el id automatico.
+
+
+NOTA. el CRUD SI necesita validacion, pero
+si pueden aplicarla, hagalon.
