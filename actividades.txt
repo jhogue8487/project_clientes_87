@@ -7,6 +7,11 @@ Transacciones(id, vr_unitario, cantidad, factura_id)
 
 06 junio
 
+ANTES: Crear el archivo (pip) requirements.txt <-manualmente
+los que realizaron con (uv) pyproject.toml <- automatico
+COMANDOS con pip antes crear entorno virutal: pip install -r requirments.txt
+COMANDOS con UV: uv pip sync pyproject.toml
+
 1. Organizar los modelos en una carpeta de modelos, copiar del archivo main.py, el codigo de los modelos, realizando las importaciones necesarias.
 El CRUD, por el momento no necesita validacion.
 
