@@ -1,0 +1,5 @@
+Crear otros dos modelos (Facturas y Transacciones), y crear los endpoint(get,post, put, delete)
+Facturas (id, fecha, valor_total, cliente)
+Transacciones(id, vr_unitario, cantidad, factura_id)
+
+**instructor creo archivo . gitignore
